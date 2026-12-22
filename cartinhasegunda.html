@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Segunda carta · Meu Amor!</title>
+<title>Pra minha Pitica</title>
 <link rel="icon" type="image/png" href="icones/favicon.ico">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
@@ -298,60 +297,145 @@
       font-size: 0.95rem;
     }
   }
+
+  h2{font:700 1.6rem 'Playfair Display',serif;color:#c0245a;margin:0 0 1.2rem}
+  h3{font:italic 400 1.2rem 'Playfair Display',serif;color:#c0245a}
+  .card p,details{color:#6b3357;font-weight:300;line-height:1.8}
+  .card section{position:relative;z-index:1}
+  button{font:700 .75rem Lato,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#8b2252;background:linear-gradient(90deg,#f9a8c9,#f9c7a8);border:0;border-radius:50px;padding:13px 24px;cursor:pointer}
+  #contador{font:italic 1.3rem 'Playfair Display',serif;color:#d4607a}
+  #envelope{display:block;width:100%;height:190px;position:relative;border-radius:18px;background:#ffe4ef;border:1.5px solid #f5c8d8}
+  #envelope::before{content:"";position:absolute;inset:0 0 40% 0;background:#f9a8c9;border-radius:18px 18px 0 0;clip-path:polygon(0 0,100% 0,50% 100%)}
+  #envelope span{position:absolute;bottom:20px;left:0;right:0}
+  details{text-align:left;border:1.5px solid #f5c8d8;border-radius:18px;padding:12px 18px;margin-bottom:10px;background:#fff}
+  summary{cursor:pointer;font-weight:700;color:#8b2252}
+  .linha{text-align:left;border-left:3px solid #f9a8c9;padding-left:18px}
+  .linha p{margin-bottom:1rem}
+  .linha img{width:100%;border-radius:18px}
+  #motivo{font:italic 1.3rem 'Playfair Display',serif;min-height:80px}
+  @media(max-width:600px){.nav-pill{flex-wrap:wrap;justify-content:center;border-radius:24px}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+  .card{border:1.5px solid #f5c8d8;box-shadow:0 0 0 8px rgba(255,255,255,.5),0 25px 70px rgba(192,36,90,.2)}
+  h1{font:700 2.9rem/1.15 'Playfair Display',serif;background:linear-gradient(90deg,#c0245a,#f0729f,#c0245a);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.2rem;animation:brilho 5s linear infinite}
+  h1 em{font-style:normal;color:transparent}
+  @keyframes brilho{to{background-position:200%}}
+  h2{font:700 1.7rem 'Playfair Display',serif}
+  .divider{width:auto;height:auto;background:none;color:#f08ab0;margin:1.6rem 0}
+  .divider::before{content:"── ♡ ──"}
+  #contador{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 1.5rem}
+  #contador span{background:#fff;border:1.5px solid #f5c8d8;border-radius:18px;padding:10px 0;font:700 1.7rem 'Playfair Display',serif;color:#c0245a}
+  #contador small{display:block;font:400 .75rem Lato,sans-serif;color:#8b2252}
+  #envelope{background:linear-gradient(160deg,#ffd6e6,#ffe9dc);box-shadow:0 14px 30px rgba(192,36,90,.2);transition:transform .25s}
+  #envelope:hover{transform:translateY(-4px) rotate(-1deg)}
+  #envelope::after{content:"♥";position:absolute;top:80px;left:calc(50% - 29px);width:58px;height:58px;border-radius:50%;background:#c0245a;color:#fff;font-size:1.8rem;line-height:58px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+  #carta:not([hidden]){animation:surgir .8s ease}
+  @keyframes surgir{from{opacity:0;transform:translateY(30px)}}
+  .linha h3::before{content:"♥ ";color:#f08ab0}
+  #motivo{background:#fff;border:1.5px dashed #f08ab0;border-radius:18px;padding:1.5rem;margin-bottom:1rem;font-size:1.4rem}
+  .petala{position:fixed;top:-30px;z-index:20;pointer-events:none;animation:cair linear forwards}
+  @keyframes cair{to{transform:translate(40px,110vh) rotate(360deg)}}
+  @media(max-width:600px){h1{font-size:2.2rem}#contador span{font-size:1.35rem}}
+  @media(prefers-reduced-motion:reduce){.petala{display:none}}
 </style>
 </head>
 <body>
-
 <header class="nav">
   <nav class="nav-pill">
     <a href="index.html">Início</a>
     <a href="Memórias.html">Memórias</a>
     <a href="cartinha.html">Primeira carta</a>
-    <a href="cartinhasegunda.html" class="ativo">Segunda carta</a>
+    <a href="cartinhasegunda.html">Segunda carta</a>
+    <a href="nossa-pagina.html" class="ativo">Nós dois</a>
   </nav>
 </header>
-
 <div class="card">
-  <div class="flowers">🌷❤️🌺</div>
-  <span class="subtitle-tag">Segunda carta · 21/12/2026</span>
+<div class="flowers">🌷❤️🌺</div>
+<span class="subtitle-tag">Juntos desde 14/10/2026</span>
+<h1>Pra minha<br><em>Pitica ♡</em></h1>
+<div class="divider"></div>
+<p id="contador"></p>
+<p class="centro"><button id="tocar">Tocar nossa música</button></p>
+<audio id="musica" src="musica.mp3" loop></audio>
 
-  <h1>Segunda carta</h1>
-
-  <div class="divider"></div>
-
-  <div class="carta">
-    <p>
-     Desculpa pelo tamanho, mas espero que leia ❤️
-    </p>
-    <p>
-      <strong>Com todo o amor:</strong>
-    </p>
-
-    <p>
-      Oi amor, não sei quando estará lendo esta carta, mas isso está sendo escrito em <strong>21 de dezembro às 19:19 da noite.</strong> Olha Amor, sei que a ideia de sair do relacionamento parece a melhor por ser mais fácil, porém essa escolha pode acabar com o que estamos começando a construir juntos.
-    </p>
-
-    <p>
-     Desde quando eu te conheci, enxerguei em você algo que <strong>nunca tinha enxergado</strong> em outra pessoa, algo único e que me fez enxergar a vida e o futuro de outra maneira, maneira essa qual <strong>mudou meus sonhos e objetivos de vida.</strong>Não quero que você se deixe levar pela facilidade ou por aparências, porque tenho certeza de que <strong>nós dois juntos somos capazes de encarar o caminho mais difícil</strong> e construir as nossas vidas.
-    </p>
-
-    <p>
-      Outro ponto é que <strong>você não deve se culpar pelo que foge do seu controle</strong>, nem achar que eu não gosto de você no sentido de você dizer que eu não gosto do seu jeito e tudo mais, porque se eu não te amasse, <strong>acreditasse em você</strong> e se não estivesse disposto a fazer de tudo por você e por nós, eu não te pediria sua mão em namoro e nem te escolheria para ser minha parceira de vida. <strong>Você não deve esquecer que independente do momento eu vou te amar como sempre!!</strong>
-    </p>
-  </div>
-
-  <div class="signature">
-    <div class="signature-line"></div>
-    <span class="signature-text">Eu te amo e sempre amarei muito, minha Pitica ♡♡♡</span>
-    <div class="signature-line"></div>
-  </div>
-
-  <div class="heart-row">
-    <span class="heart">🤍</span>
-    <span class="heart">💖</span>
-    <span class="heart">🤍</span>
-  </div>
+<section><div class="divider"></div>
+<h2>Tem uma carta pra você</h2>
+<button id="envelope"><span>Toque pra abrir 💌</span></button>
+<div class="carta" id="carta" hidden>
+  <p>Oi meu amor, queria passar aqui para comemorar nosso primeiro mês juntos, aprendi muita coisa nesse 1º mês, muitas histórias, pessoas e a principal: <b>muito amor!</b></p>
+  <p>Você me faz sentir o que o "amor" realmente é, mostrando que nem sempre são só flores, vamos nos desentender algumas vezes. E é quando isso acontece que é possível perceber o "amor" de verdade, nos sentamos, conversamos e fazemos com que a gente se entenda após isso. Logicamente isso exige esforço e é difícil, porém saiba que <b>prefiro passar por dificuldades ao seu lado, do que não passar por nenhuma sozinho.</b> Como eu sempre digo, <b>você é com certeza minha melhor escolha diária.</b></p>
+  <p>Além disso, quero te agradecer por ser paciente comigo e se dispor a ter conversas difíceis com o objetivo de nosso relacionamento seguir sempre firme e forte.</p>
+  <p>Durante esse tempo percebi que <b>eu te amo como nunca amei antes.</b> Fizemos nossa primeira viagem juntos e passar três dias seguidos ao seu lado foi simplesmente incrível, a cada dia que se passava e quando parava, meus brilhos no olhar em relação a você só aumentava e continua aumentando.</p>
+  <p>Eu te amo, minha Pitica ♡♡♡</p>
 </div>
 
+</section>
+<section><div class="divider"></div>
+<h2>Abra quando…</h2>
+<details><summary>estiver com saudade</summary><p>Também tô com saudade. Me chama agora, vai.</p></details>
+<details><summary>tiver um dia ruim</summary><p>Respira. Você não precisa passar por isso sozinha, me conta o que aconteceu.</p></details>
+<details><summary>a gente brigar</summary><p>A gente senta, conversa e se entende. Você continua sendo minha melhor escolha diária.</p></details>
+
+</section>
+<section><div class="divider"></div>
+<h2>Nossa história</h2>
+<div class="linha">
+  <!-- Para pôr foto: <img src="fotos/viagem.jpg" alt="Nossa viagem"> -->
+  <h3>O começo</h3><p>Escreva aqui como tudo começou.</p>
+  <h3>Primeira viagem</h3><p>Três dias seguidos do seu lado.</p>
+  <h3>Primeiro mês</h3><p>Muitas histórias e muito amor.</p>
+</div>
+
+</section>
+<section><div class="divider"></div>
+<h2>Potinho de motivos</h2>
+<div class="centro"><p id="motivo">Por que eu te amo?</p><button id="sortear">Tirar um motivo</button></div>
+</section>
+<div class="heart-row"><span class="heart">🤍</span><span class="heart">💖</span><span class="heart">🤍</span></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+
+// Data do começo do namoro (ano, mês de 0 a 11, dia). 9 = outubro
+const inicio = new Date(2026, 9, 14);
+function contar(){
+  let s = Math.floor((Date.now() - inicio) / 1000);
+  const d = Math.floor(s/86400), h = Math.floor(s%86400/3600), m = Math.floor(s%3600/60);
+  $("contador").innerHTML = [[d,"dias"],[h,"horas"],[m,"min"],[s%60,"seg"]]
+    .map(([v,r]) => `<span>${v}<small>${r}</small></span>`).join("");
+}
+contar(); setInterval(contar, 1000);
+
+$("envelope").onclick = () => { $("envelope").hidden = true; $("envelope").style.display = "none"; $("carta").hidden = false; };
+
+// Troque pelos seus motivos
+const motivos = ["Você é paciente comigo.","Você topa as conversas difíceis.","Você me mostrou o que é amor.","Meu olho brilha quando tô com você.","Passar o dia do seu lado é incrível."];
+let ultimo = -1;
+$("sortear").onclick = () => {
+  let i; do { i = Math.floor(Math.random()*motivos.length); } while (i === ultimo);
+  ultimo = i; $("motivo").textContent = motivos[i];
+};
+
+// Coloque o arquivo musica.mp3 na mesma pasta da página
+const musica = $("musica"), botao = $("tocar");
+botao.onclick = () => {
+  if (musica.paused) musica.play().then(() => botao.textContent = "Pausar música")
+    .catch(() => botao.textContent = "Falta o arquivo musica.mp3");
+  else { musica.pause(); botao.textContent = "Tocar nossa música"; }
+};
+
+function petala(){
+  if (document.hidden) return;
+  const e = document.createElement("span");
+  e.className = "petala";
+  e.textContent = ["🌸","💗","🌷"][Math.floor(Math.random()*3)];
+  e.style.left = Math.random()*100 + "vw";
+  e.style.fontSize = 12 + Math.random()*14 + "px";
+  e.style.animationDuration = 6 + Math.random()*5 + "s";
+  e.onanimationend = () => e.remove();
+  document.body.appendChild(e);
+}
+setInterval(petala, 600);
+</script>
 </body>
 </html>
